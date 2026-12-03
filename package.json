@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@js-joda/core": "^6.1.0",
+    "@js-joda/core": "^6.3.2",
     "@tailwindcss/vite": "^4.3.4",
     "@tauri-apps/api": "^2.11.1",
     "@tauri-apps/plugin-notification": "~2.4.0",
@@ -9,7 +9,7 @@
     "@tauri-apps/plugin-updater": "~2.11.0",
     "@tauri-apps/plugin-window-state": "~2.4.1",
     "@types/json-schema": "^7.0.15",
-    "posthog-js": "^1.438.9",
+    "posthog-js": "^1.447.12",
     "tailwindcss": "^4.3.4",
     "tauri-plugin-pytauri-api": "^0.8.0"
   },
@@ -18,7 +18,7 @@
     "@skeletonlabs/skeleton": "^5.0.1",
     "@skeletonlabs/skeleton-svelte": "^5.0.1",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.0.1",
+    "@sveltejs/kit": "^3.2.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tauri-apps/cli": "^2.11.5",
@@ -58,5 +58,5 @@
     "tauri": "tauri"
   },
   "type": "module",
-  "version": "12.13.9"
+  "version": "12.13.10"
 }
