@@ -140,3 +140,6 @@ class HeroesEnum(StrEnum):
     Marene = auto()
     Baden = auto()
     Thane = auto()
+    Aneva = auto()
+    Sherlock_Holmes = auto()
+    Thephesia = auto()
