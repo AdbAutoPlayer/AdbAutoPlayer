@@ -253,9 +253,9 @@ class TestIntegrationWithRealDecoding(unittest.TestCase):
         container: OutputContainer = av.open(output_buffer, "w", format="h264")
 
         stream: VideoStream = container.add_stream("h264", rate=5)
-        stream.width = width
-        stream.height = height
-        stream.pix_fmt = "yuv420p"
+        stream.codec_context.width = width
+        stream.codec_context.height = height
+        stream.codec_context.pix_fmt = "yuv420p"
 
         for i in range(frame_count):
             # Create a test pattern

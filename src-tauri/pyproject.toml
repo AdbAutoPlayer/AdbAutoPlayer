@@ -1,24 +1,24 @@
 [project]
 name = "adb-auto-player"
-version = "12.13.10"
+version = "12.13.11"
 description = ""
 readme = "README.md"
 authors = [
     { name = "yulesxoxo <https://github.com/yulesxoxo/yulesxoxo>" },
     { name = "Vale <https://github.com/Valextr/Valextr>" },
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "pytauri == 0.8.*",
     "pydantic>=2.13.4,<3",
     "anyio>=4.14.2,<5",
     "adbutils>=2.12.0,<3",
     "opencv-python>=5.0.0.93,<6",
-    "av>=18.0.0,<19",
+    "av>=18.0.0,<20",
     "pillow>=12.3.0,<14",
     "pytesseract>=0.3.13,<0.4",
     "psutil>=7.2.2,<8",
-    "numpy>=2.4.6,<2.5",
+    "numpy>=2.4.6,<2.6",
     "rapidocr>=3.9.2",
     "onnxruntime>=1.28.0"
 ]

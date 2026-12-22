@@ -1,7 +1,8 @@
 # Changelog
 
-## [12.13.10] - 2026-12-04
+## [12.13.11] - 2026-12-22
 
 ### New Features
 
-- **AFK Journey – New heroes**: Added Aneva, Sherlock Holmes and Thephesia to the hero list, so they can be recognized and selected.
+- **AFK Journey – New hero**: Added Grezhul to the hero list, so it can be recognized and selected.
+- **AFK Journey – Ravaged Realm**: Added the Heroic squad to the Squads setting; it is now included when running all squads.

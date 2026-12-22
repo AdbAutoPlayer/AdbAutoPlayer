@@ -78,8 +78,12 @@ class RavagedRealmMixin(AFKJourneyBase):
         Returns:
             True if the skip flow was executed, False otherwise.
         """
-        skip = self.game_find_template_match(
-            "event/ravaged_realm/skip.png",
+        # The main-screen Skip button is orange in recent game versions.
+        skip = self.find_any_template(
+            templates=[
+                "event/ravaged_realm/skip.png",
+                "event/ravaged_realm/skip_orange.png",
+            ],
             threshold=ConfidenceValue("80%"),
             crop_regions=CropRegions(top=0.7),
         )
@@ -128,10 +132,31 @@ class RavagedRealmMixin(AFKJourneyBase):
                 )
                 self.tap(skip_btn)
                 self.sleep_action()
+                self._confirm_skip_battle_popup()
             return True
         except GameTimeoutError as fail:
             logging.error(f"{fail}")
             return False
+
+    def _confirm_skip_battle_popup(self) -> None:
+        """Confirm the "Skip this battle using your current formation" popup.
+
+        Newer squads (e.g. Heroic) show this popup after tapping Skip on the prep
+        screen. It uses a green check button instead of a "Confirm" text button.
+        """
+        try:
+            check = self.wait_for_template(
+                "event/ravaged_realm/skip_battle_confirm.png",
+                threshold=ConfidenceValue("80%"),
+                crop_regions=CropRegions(top=0.5),
+                timeout=3.0,
+                timeout_message="No skip battle confirmation popup.",
+            )
+        except GameTimeoutError:
+            return
+        logging.info("Confirming skip battle popup...")
+        self.tap(check)
+        self.sleep_navigation()
 
     def _click_through_wave_prep_screens(self) -> None:
         """Click Next/Battle buttons through all wave prep screens to start combat."""
@@ -282,11 +307,11 @@ class RavagedRealmMixin(AFKJourneyBase):
                 break
 
     def _run_all_squads(self) -> None:
-        """Iterate through all 4 squad tabs and run battle attempts."""
+        """Iterate through all squad tabs and run battle attempts."""
         configured_squads = self.settings.ravaged_realm.squads
 
         # Faction order to maintain consistency
-        faction_order = ["Graveborn", "Mauler", "Wilder", "Lightbearer"]
+        faction_order = ["Graveborn", "Mauler", "Wilder", "Lightbearer", "Heroic"]
 
         # Initialize scroll state: None at startup to force alignment
         scroll_state = None
@@ -296,14 +321,16 @@ class RavagedRealmMixin(AFKJourneyBase):
         state_left = 1
         state_right = 2
 
-        # Absolute X coordinates for each faction depending on the scroll state:
-        # State 1 (Scrolled fully to the left, Graveborn visible):
-        #   Graveborn: 360, Mauler: 659, Wilder: 958
-        # State 2 (Scrolled fully to the right, Lightbearer visible):
-        #   Mauler: 360, Wilder: 659, Lightbearer: 958
+        # Absolute X coordinates for each faction depending on the scroll state.
+        # Tab order in game: Graveborn (Immortal), Mauler (Dauntless),
+        # Wilder (Sylvan), Lightbearer (Aurora), Heroic.
+        # State 1 (scrolled fully to the left):
+        #   Graveborn: 310, Mauler: 595, Wilder: 880
+        # State 2 (scrolled fully to the right):
+        #   Wilder: 355, Lightbearer: 640, Heroic: 923
         state_coords = {
-            state_left: {"Graveborn": 360, "Mauler": 659, "Wilder": 958},
-            state_right: {"Mauler": 360, "Wilder": 659, "Lightbearer": 958},
+            state_left: {"Graveborn": 310, "Mauler": 595, "Wilder": 880},
+            state_right: {"Wilder": 355, "Lightbearer": 640, "Heroic": 923},
         }
 
         for faction in faction_order:
@@ -311,22 +338,24 @@ class RavagedRealmMixin(AFKJourneyBase):
                 logging.info(f"Squad {faction} disabled in settings. Skipping.")
                 continue
 
-            # Ensure we are in the correct scroll state for the target faction
-            if faction == "Graveborn":
-                if scroll_state != state_left:
-                    logging.info(
-                        "Ensuring squad tab bar is scrolled to the left (State 1)..."
-                    )
+            # Pick the scroll state that exposes the target faction. Wilder is
+            # visible in both: stay in the current state if possible.
+            if faction in ("Graveborn", "Mauler"):
+                target_state = state_left
+            elif faction == "Wilder" and scroll_state is not None:
+                target_state = scroll_state
+            else:
+                target_state = state_right
+
+            if scroll_state != target_state:
+                if target_state == state_left:
+                    logging.info("Scrolling squad tab bar to the left (State 1)...")
                     self.swipe_right(y=active_y, sx=200, ex=900, duration=0.5)
-                    self.sleep_navigation()
-                    scroll_state = state_left
-            elif scroll_state != state_right:
-                logging.info(
-                    "Ensuring squad tab bar is scrolled to the right (State 2)..."
-                )
-                self.swipe_left(y=active_y, sx=900, ex=200, duration=0.5)
+                else:
+                    logging.info("Scrolling squad tab bar to the right (State 2)...")
+                    self.swipe_left(y=active_y, sx=900, ex=200, duration=0.5)
                 self.sleep_navigation()
-                scroll_state = state_right
+                scroll_state = target_state
 
             click_x = state_coords[scroll_state][faction]
             logging.info(f"Switching to squad: {faction}...")

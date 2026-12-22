@@ -102,7 +102,7 @@ Towers = [
 "Titan Reaver Proxy Battle Limit" = 50
 
 ["Ravaged Realm"]
-Squads = ["Lightbearer", "Wilder", "Graveborn", "Mauler"]
+Squads = ["Lightbearer", "Wilder", "Graveborn", "Mauler", "Heroic"]
 Attempts = 5
 "Suggested Formations" = true
 "Spend Gold" = false
