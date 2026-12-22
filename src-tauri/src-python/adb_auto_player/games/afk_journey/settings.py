@@ -24,6 +24,16 @@ class TowerEnum(StrEnum):
     Mauler = "Mauler"
 
 
+class RavagedRealmSquadEnum(StrEnum):
+    """All Ravaged Realm squads (towers plus the Heroic squad)."""
+
+    Lightbearer = "Lightbearer"
+    Wilder = "Wilder"
+    Graveborn = "Graveborn"
+    Mauler = "Mauler"
+    Heroic = "Heroic"
+
+
 class OCREngine(StrEnum):
     """OCR engine selection for popup text recognition."""
 
@@ -113,8 +123,8 @@ DEFAULT_TOWERS = list(TowerEnum.__members__.values())
 class RavagedRealmSettings(BaseModel):
     """Ravaged Realm Settings model."""
 
-    squads: list[TowerEnum] = Field(
-        default_factory=lambda: DEFAULT_TOWERS,
+    squads: list[RavagedRealmSquadEnum] = Field(
+        default_factory=lambda: list(RavagedRealmSquadEnum.__members__.values()),
         alias="Squads",
         title="Squads",
         json_schema_extra={

@@ -105,6 +105,9 @@ class MockAllAFKJ(
     def game_find_template_match(self, *args, **kwargs):
         return None
 
+    def find_any_template(self, *args, **kwargs):
+        return None
+
     def swipe_up(self, *args, **kwargs):
         pass
 
@@ -364,6 +367,57 @@ def test_run_ravaged_realm_skip():
         mock_squads.assert_called_once()
 
 
+def test_try_skip_detects_orange_skip_button():
+    """The orange Skip variant is searched alongside the legacy one."""
+    bot = MockAllAFKJ()
+    skip_match = TemplateMatchResult(
+        template="event/ravaged_realm/skip_orange.png",
+        confidence=ConfidenceValue("99%"),
+        box=Box(Point(0, 0), 100, 50),
+    )
+
+    with (
+        patch.object(bot, "find_any_template", return_value=skip_match) as mock_find,
+        patch.object(bot, "tap"),
+        patch.object(bot, "_tap_till_template_disappears"),
+        patch("time.sleep"),
+    ):
+        assert bot._try_skip() is True
+        templates = mock_find.call_args.kwargs["templates"]
+        assert "event/ravaged_realm/skip_orange.png" in templates
+
+
+def test_confirm_skip_battle_popup_taps_check_when_present():
+    """The green check of the skip-battle popup is tapped when it appears."""
+    bot = MockAllAFKJ()
+    check = TemplateMatchResult(
+        template="event/ravaged_realm/skip_battle_confirm.png",
+        confidence=ConfidenceValue("99%"),
+        box=Box(Point(0, 0), 100, 50),
+    )
+
+    with (
+        patch.object(bot, "wait_for_template", return_value=check),
+        patch.object(bot, "tap") as mock_tap,
+        patch("time.sleep"),
+    ):
+        bot._confirm_skip_battle_popup()
+        mock_tap.assert_called_once_with(check)
+
+
+def test_confirm_skip_battle_popup_ignores_missing_popup():
+    """No popup (timeout) means nothing is tapped and no error is raised."""
+    bot = MockAllAFKJ()
+
+    with (
+        patch.object(bot, "wait_for_template", side_effect=GameTimeoutError("x")),
+        patch.object(bot, "tap") as mock_tap,
+        patch("time.sleep"),
+    ):
+        bot._confirm_skip_battle_popup()
+        mock_tap.assert_not_called()
+
+
 def test_run_all_squads_skips_disabled_factions():
     """Factions not in configured_squads are skipped without any tap."""
     bot = MockAllAFKJ()
@@ -420,7 +474,7 @@ def test_run_all_squads_scrolls_right_for_non_graveborn():
     """Non-Graveborn factions trigger a swipe_left to reach State 2."""
     bot = MockAllAFKJ()
     bot._settings.ravaged_realm = MagicMock()
-    bot._settings.ravaged_realm.squads = ["Mauler"]
+    bot._settings.ravaged_realm.squads = ["Lightbearer"]
 
     with (
         patch.object(bot, "game_find_template_match", return_value=None),
@@ -429,6 +483,42 @@ def test_run_all_squads_scrolls_right_for_non_graveborn():
     ):
         bot._run_all_squads()
         mock_swipe_left.assert_called_once()
+
+
+def test_run_all_squads_heroic_taps_rightmost_tab():
+    """Heroic squad scrolls right and taps the last tab."""
+    bot = MockAllAFKJ()
+    bot._settings.ravaged_realm = MagicMock()
+    bot._settings.ravaged_realm.squads = ["Heroic"]
+
+    with (
+        patch.object(bot, "game_find_template_match", return_value=None),
+        patch.object(bot, "swipe_left") as mock_swipe_left,
+        patch.object(bot, "tap") as mock_tap,
+        patch("time.sleep"),
+    ):
+        bot._run_all_squads()
+        mock_swipe_left.assert_called_once()
+        mock_tap.assert_called_once()
+        assert mock_tap.call_args.args[0].x == 923
+
+
+def test_run_all_squads_wilder_reuses_current_scroll_state():
+    """Wilder after Mauler stays in the left state (no extra swipe)."""
+    bot = MockAllAFKJ()
+    bot._settings.ravaged_realm = MagicMock()
+    bot._settings.ravaged_realm.squads = ["Mauler", "Wilder"]
+
+    with (
+        patch.object(bot, "game_find_template_match", return_value=None),
+        patch.object(bot, "swipe_left") as mock_swipe_left,
+        patch.object(bot, "swipe_right") as mock_swipe_right,
+        patch.object(bot, "tap"),
+        patch("time.sleep"),
+    ):
+        bot._run_all_squads()
+        mock_swipe_right.assert_called_once()
+        mock_swipe_left.assert_not_called()
 
 
 def test_start_afk_journey():

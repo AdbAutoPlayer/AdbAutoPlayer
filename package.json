@@ -9,7 +9,7 @@
     "@tauri-apps/plugin-updater": "~2.11.0",
     "@tauri-apps/plugin-window-state": "~2.4.1",
     "@types/json-schema": "^7.0.15",
-    "posthog-js": "^1.447.12",
+    "posthog-js": "^1.456.7",
     "tailwindcss": "^4.3.4",
     "tauri-plugin-pytauri-api": "^0.8.0"
   },
@@ -18,7 +18,7 @@
     "@skeletonlabs/skeleton": "^5.0.1",
     "@skeletonlabs/skeleton-svelte": "^5.0.1",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.2.0",
+    "@sveltejs/kit": "^3.4.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tauri-apps/cli": "^2.11.5",
@@ -27,7 +27,7 @@
     "prettier": "^3.9.10",
     "prettier-plugin-svelte": "^4.1.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "svelte": "^5.57.3",
+    "svelte": "^5.60.0",
     "svelte-check": "^4.7.7",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
@@ -58,5 +58,5 @@
     "tauri": "tauri"
   },
   "type": "module",
-  "version": "12.13.10"
+  "version": "12.13.11"
 }

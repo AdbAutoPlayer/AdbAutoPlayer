@@ -142,4 +142,5 @@ class HeroesEnum(StrEnum):
     Thane = auto()
     Aneva = auto()
     Sherlock_Holmes = auto()
-    Thephesia = auto()
+    Tephesia = auto()
+    Grezhul = auto()
