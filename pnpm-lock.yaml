@@ -73,14 +73,14 @@ importers:
         specifier: ^16.0.0
         version: 16.0.0
       prettier:
-        specifier: ^3.9.10
-        version: 3.9.10
+        specifier: ^3.10.3
+        version: 3.10.3
       prettier-plugin-svelte:
         specifier: ^4.1.1
-        version: 4.1.1(prettier@3.9.10)(svelte@5.63.0(@typescript-eslint/types@8.58.0))
+        version: 4.1.1(prettier@3.10.3)(svelte@5.63.0(@typescript-eslint/types@8.58.0))
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
-        version: 0.8.1(prettier-plugin-svelte@4.1.1(prettier@3.9.10)(svelte@5.63.0(@typescript-eslint/types@8.58.0)))(prettier@3.9.10)
+        version: 0.8.1(prettier-plugin-svelte@4.1.1(prettier@3.10.3)(svelte@5.63.0(@typescript-eslint/types@8.58.0)))(prettier@3.10.3)
       svelte:
         specifier: ^5.60.0
         version: 5.63.0(@typescript-eslint/types@8.58.0)
@@ -980,8 +980,8 @@ packages:
       prettier-plugin-svelte:
         optional: true
 
-  prettier@3.9.10:
-    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -1905,7 +1905,7 @@ snapshots:
       js-yaml: 5.4.3
       lodash: 4.18.1
       minimist: 1.2.8
-      prettier: 3.9.10
+      prettier: 3.10.3
       tinyglobby: 0.2.17
 
   lightningcss-android-arm64@1.33.0:
@@ -2009,18 +2009,18 @@ snapshots:
 
   preact@10.29.8: {}
 
-  prettier-plugin-svelte@4.1.1(prettier@3.9.10)(svelte@5.63.0(@typescript-eslint/types@8.58.0)):
+  prettier-plugin-svelte@4.1.1(prettier@3.10.3)(svelte@5.63.0(@typescript-eslint/types@8.58.0)):
     dependencies:
-      prettier: 3.9.10
+      prettier: 3.10.3
       svelte: 5.63.0(@typescript-eslint/types@8.58.0)
 
-  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-svelte@4.1.1(prettier@3.9.10)(svelte@5.63.0(@typescript-eslint/types@8.58.0)))(prettier@3.9.10):
+  prettier-plugin-tailwindcss@0.8.1(prettier-plugin-svelte@4.1.1(prettier@3.10.3)(svelte@5.63.0(@typescript-eslint/types@8.58.0)))(prettier@3.10.3):
     dependencies:
-      prettier: 3.9.10
+      prettier: 3.10.3
     optionalDependencies:
-      prettier-plugin-svelte: 4.1.1(prettier@3.9.10)(svelte@5.63.0(@typescript-eslint/types@8.58.0))
+      prettier-plugin-svelte: 4.1.1(prettier@3.10.3)(svelte@5.63.0(@typescript-eslint/types@8.58.0))
 
-  prettier@3.9.10: {}
+  prettier@3.10.3: {}
 
   proxy-compare@3.0.1: {}
 
